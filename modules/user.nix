@@ -3,6 +3,7 @@
   config,
   options,
   pkgs,
+  hyprscreenshot,
   fuzzel-pass,
   neovim-nightly-overlay,
   nix-wrapper-modules,
@@ -102,11 +103,7 @@ in {
       kdePackages.dolphin
 
       # Screenshots
-      grim
-      slurp
-      (pkgs.writeShellScriptBin "satty" ''
-        exec ${satty}/bin/satty --config ${satty-config} "$@"
-      '')
+      (hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default)
 
       # Clipboard
       wl-clipboard
