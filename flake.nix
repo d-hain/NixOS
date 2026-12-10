@@ -19,7 +19,11 @@
       url = "github:hyprwm/hyprscreenshot";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "hyprland/systems";
-      # TODO: follow the hyprland packages when hyprland is more up to date
+      inputs.aquamarine.follows = "hyprland/aquamarine";
+      # TODO: follow these two packages from hyprland when hyprland is more up to date
+      # inputs.hyprgraphics.follows = "hyprland/hyprgraphics";
+      # inputs.hyprtoolkit.follows = "hyprland/hyprtoolkit";
+      inputs.hyprutils.follows = "hyprland/hyprutils";
     };
     fuzzel-pass = {
       url = "github:d-hain/fuzzel-pass";
