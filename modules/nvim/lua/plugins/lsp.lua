@@ -141,6 +141,12 @@ local jai_error = [[%f:%l\,%v: %t%\a\*:%m]]
 vim.o.errorformat = jai_error .. "," .. vim.o.errorformat
 
 vim.filetype.add({ extension = { jai = "jai" } })
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "jai",
+  callback = function()
+    vim.bo.commentstring = "// %s"
+  end,
+})
 vim.lsp.config("jails", {
   capabilities = capabilities,
   cmd = {

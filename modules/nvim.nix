@@ -8,26 +8,16 @@
   # TEMP: Until neovim 0.13 releases
   nvim-nightly = config._module.args.neovim-nightly-overlay or null;
 
-  jai-vim = pkgs.vimUtils.buildVimPlugin {
-    pname = "jai-vim";
+  tree-sitter-jai = pkgs.tree-sitter.buildGrammar {
+    language = "jai";
     version = "git";
     src = pkgs.fetchFromGitHub {
-      owner = "rluba";
-      repo = "jai.vim";
+      owner = "cpoile";
+      repo = "tree-sitter-jai";
       rev = "master";
-      hash = "sha256-5AJrw/YNg9CS5X8NYZWqR08WztCBhLEPsESd6+NbnVY=";
+      sha256 = "sha256-ecGynBFf4Ivx0BRdym3HPlWtUk+XUBzBrN+YSSd3hQE=";
     };
   };
-  # tree-sitter-jai = pkgs.tree-sitter.buildGrammar {
-  #   language = "jai";
-  #   version = "latest";
-  #   src = pkgs.fetchFromGitHub {
-  #     owner = "constantitus";
-  #     repo = "tree-sitter-jai";
-  #     rev = "master";
-  #     sha256 = "sha256-JvlylDHTXdaqN9yH/0eyTFbEOF3BtC/2joHSb7alotE=";
-  #   };
-  # };
 in {
   imports = [
     wlib.wrapperModules.neovim
@@ -44,12 +34,7 @@ in {
       lualine-nvim
       gitsigns-nvim
 
-      # (
-      #   pkgs.vimPlugins.nvim-treesitter.withPlugins (p: let
-      #     allGrammars = builtins.attrValues p;
-      #   in
-      #     allGrammars ++ [tree-sitter-jai])
-      # )
+      (pkgs.neovimUtils.grammarToPlugin tree-sitter-jai)
       nvim-treesitter.withAllGrammars
       nvim-treesitter-context
       nvim-ts-context-commentstring
@@ -57,7 +42,6 @@ in {
       nvim-lspconfig
       lsp_signature-nvim
       trouble-nvim
-      jai-vim
 
       vim-illuminate
       nvim-surround
