@@ -15,7 +15,7 @@
       owner = "cpoile";
       repo = "tree-sitter-jai";
       rev = "master";
-      sha256 = "sha256-ecGynBFf4Ivx0BRdym3HPlWtUk+XUBzBrN+YSSd3hQE=";
+      sha256 = "sha256-MmhNAXLWbm3U2BAJx/B4zcI+XTpExf0IT1trk5dMzIw=";
     };
   };
 in {
