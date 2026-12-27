@@ -1,8 +1,5 @@
-vim.lsp.config("*", {
-  float = {
-    border = "rounded",
-  },
-  on_attach = function(_, bufnr)
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
     -- Lsp Signature
     require("lsp_signature").setup {
       hint_prefix = "",
@@ -20,7 +17,7 @@ vim.lsp.config("*", {
     end)
 
     -- LSP Buffer mappings
-    local opts = { buffer = bufnr }
+    local opts = { buffer = args.buf }
 
     vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.handlers.signature_help
 
