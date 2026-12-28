@@ -65,7 +65,7 @@ vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
       diagnostics = {
-	    globals = { "vim" }
+        globals = { "vim" }
       }
     }
   },
@@ -141,15 +141,16 @@ vim.filetype.add { extension = { jai = "jai" } }
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "jai",
   callback = function(args)
-    vim.bo.commentstring = "// %s"
-
-    vim.lsp.start {
-      name = "jails",
-      cmd = {
-        "/home/dhain/Jai/Jails/bin/jails",
-        "-jai_path", "/home/dhain/Jai/jai/",
-      },
-      root_dir = vim.fs.root(args.buf, { "build.jai", "main.jai", "first.jai", ".git" }),
-    }
+    vim.bo[args.buf].commentstring = "// %s"
   end,
+  group = vim.api.nvim_create_augroup("jai-commentstring", { clear = true }),
 })
+vim.lsp.config("jails", {
+  cmd = {
+    "/home/dhain/Jai/Jails/bin/jails",
+    "-jai_path", "/home/dhain/Jai/jai/",
+  },
+  root_markers = { "build.jai", "main.jai", "first.jai", ".git" },
+  filetypes = { "jai" },
+})
+vim.lsp.enable("jails")
