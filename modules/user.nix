@@ -3,7 +3,6 @@
   config,
   options,
   pkgs,
-  hyprscreenshot,
   fuzzel-pass,
   neovim-nightly-overlay,
   nix-wrapper-modules,
@@ -103,7 +102,7 @@ in {
       kdePackages.dolphin
 
       # Screenshots
-      (hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default)
+      hyprscreenshot
 
       # Clipboard
       wl-clipboard

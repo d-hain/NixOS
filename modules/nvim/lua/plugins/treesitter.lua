@@ -32,7 +32,7 @@ vim.api.nvim_create_autocmd("FileType", {
       return
     end
 
-    if not treesitter_try_attach(buf,language) then
+    if not treesitter_try_attach(buf, language) then
       if vim.tbl_contains(installable_parsers, language) then
         -- not already installed, so try to install them via nvim-treesitter if possible
         treesitter.install(language):await(function()

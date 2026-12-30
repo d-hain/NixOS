@@ -11,20 +11,7 @@
       url = "github:BirdeeHub/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hyprscreenshot = {
-      url = "github:hyprwm/hyprscreenshot";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "hyprland/systems";
-      inputs.aquamarine.follows = "hyprland/aquamarine";
-      # TODO: follow these two packages from hyprland when hyprland is more up to date
-      # inputs.hyprgraphics.follows = "hyprland/hyprgraphics";
-      # inputs.hyprtoolkit.follows = "hyprland/hyprtoolkit";
-      inputs.hyprutils.follows = "hyprland/hyprutils";
-    };
+    hyprland.url = "github:hyprwm/Hyprland";
     fuzzel-pass = {
       url = "github:d-hain/fuzzel-pass";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -52,7 +39,6 @@
     agenix,
     nix-wrapper-modules,
     hyprland,
-    hyprscreenshot,
     fuzzel-pass,
     neovim-nightly-overlay,
     servarr-nixpkgs,
@@ -78,7 +64,6 @@
             agenix
             nix-wrapper-modules
             hyprland
-            hyprscreenshot
             fuzzel-pass
             neovim-nightly-overlay
             ;
@@ -98,7 +83,6 @@
             agenix
             nix-wrapper-modules
             hyprland
-            hyprscreenshot
             fuzzel-pass
             neovim-nightly-overlay
             ;
